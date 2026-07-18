@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}Home - Career Guidance AI{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>🎯 Career Guidance AI Agent</h1>
+    <p class="hero-subtitle">Your intelligent companion for career planning and skill development</p>
+    
+    <div class="features">
+        <div class="feature-card">
+            <h3>📊 Skill Assessment</h3>
+            <p>Evaluate your current skills and identify areas for improvement</p>
+        </div>
+        <div class="feature-card">
+            <h3>🎯 Career Matching</h3>
+            <p>Get personalized career recommendations based on your profile</p>
+        </div>
+        <div class="feature-card">
+            <h3>📈 Learning Roadmap</h3>
+            <p>Follow structured learning paths to achieve your career goals</p>
+        </div>
+        <div class="feature-card">
+            <h3>💬 AI Chat Support</h3>
+            <p>Ask questions and get instant career guidance</p>
+        </div>
+    </div>
+    
+    <div class="cta-buttons">
+        {% if current_user.is_authenticated %}
+            <a href="{{ url_for('main.dashboard') }}" class="btn btn-primary">Go to Dashboard</a>
+        {% else %}
+            <a href="{{ url_for('main.register') }}" class="btn btn-primary">Get Started</a>
+            <a href="{{ url_for('main.login') }}" class="btn btn-secondary">Login</a>
+        {% endif %}
+    </div>
+</div>
+
+<section class="how-it-works">
+    <h2>How It Works</h2>
+    <div class="steps">
+        <div class="step">
+            <div class="step-number">1</div>
+            <h4>Create Profile</h4>
+            <p>Tell us about your education, skills, and interests</p>
+        </div>
+        <div class="step">
+            <div class="step-number">2</div>
+            <h4>Take Assessment</h4>
+            <p>Complete our skill and interest assessment</p>
+        </div>
+        <div class="step">
+            <div class="step-number">3</div>
+            <h4>Get Recommendations</h4>
+            <p>Receive AI-powered career recommendations</p>
+        </div>
+        <div class="step">
+            <div class="step-number">4</div>
+            <h4>Follow Roadmap</h4>
+            <p>Learn and grow with personalized guidance</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Learning Roadmap - {{ career.title }}{% endblock %}
+
+{% block content %}
+<div class="roadmap-page">
+    <h1>📈 Learning Roadmap: {{ career.title }}</h1>
+    
+    <div class="career-overview">
+        <p>{{ career.description }}</p>
+        <div class="career-meta">
+            <span><strong>Domain:</strong> {{ career.domain }}</span>
+            <span><strong>Growth:</strong> {{ career.growth_outlook }}</span>
+        </div>
+    </div>
+    
+    <div class="readiness-section">
+        <h2>Your Readiness Level</h2>
+        <div class="readiness-card {{ skill_analysis.readiness_level.level|lower }}">
+            <div class="readiness-percentage">{{ skill_analysis.coverage_percentage }}%</div>
+            <div class="readiness-info">
+                <strong>{{ skill_analysis.readiness_level.level }}</strong>
+                <p>{{ skill_analysis.readiness_level.message }}</p>
+            </div>
+        </div>
+        <p><strong>Estimated Preparation Time:</strong> {{ skill_analysis.estimated_preparation_time }}</p>
+    </div>
+    
+    <div class="skills-analysis">
+        <div class="skills-column matched">
+            <h3>✅ Skills You Have</h3>
+            <ul>
+                {% for skill in skill_analysis.matched_skills %}
+                    <li>{{ skill }}</li>
+                {% else %}
+                    <li>Complete your profile to see matched skills</li>
+                {% endfor %}
+            </ul>
+        </div>
+        <div class="skills-column missing">
+            <h3>📚 Skills to Learn</h3>
+            <div class="priority-section">
+                <h4>High Priority</h4>
+                <ul>
+                    {% for skill in skill_analysis.prioritized_skills.high %}
+                        <li>{{ skill }}</li>
+                    {% else %}
+                        <li>None</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            <div class="priority-section">
+                <h4>Medium Priority</h4>
+                <ul>
+                    {% for skill in skill_analysis.prioritized_skills.medium %}
+                        <li>{{ skill }}</li>
+                    {% else %}
+                        <li>None</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="learning-path">
+        <h2>📍 Step-by-Step Learning Path</h2>
+        <div class="path-timeline">
+            {% for stage in career.learning_path %}
+                <div class="path-stage">
+                    <div class="stage-marker">{{ loop.index }}</div>
+                    <div class="stage-content">
+                        <h3>{{ stage.stage }}</h3>
+                        <p class="duration">Duration: {{ stage.duration }}</p>
+                        <ul class="stage-skills">
+                            {% for skill in stage.skills %}
+                                <li>{{ skill }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+    
+    <div class="learning-resources">
+        <h2>📖 Recommended Learning Resources</h2>
+        {% for rec in skill_analysis.learning_recommendations[:5] %}
+            <div class="resource-card">
+                <h4>{{ rec.skill }}</h4>
+                <span class="priority-badge {{ rec.priority }}">{{ rec.priority }} priority</span>
+                <ul>
+                    {% for resource in rec.resources %}
+                        <li>{{ resource }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endfor %}
+    </div>
+    
+    <div class="action-buttons">
+        <a href="{{ url_for('main.get_recommendations') }}" class="btn btn-secondary">← Back to Recommendations</a>
+        <button onclick="window.print()" class="btn btn-primary">Print Roadmap</button>
+    </div>
+</div>
+{% endblock %}

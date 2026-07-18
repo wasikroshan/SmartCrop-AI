@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Career Guidance AI{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h1>Welcome, {{ user.username }}! 👋</h1>
+    
+    <div class="dashboard-grid">
+        <div class="dashboard-card profile-summary">
+            <h3>📋 Profile Summary</h3>
+            <p><strong>Education:</strong> {{ user.education_level or 'Not specified' }}</p>
+            <p><strong>Field:</strong> {{ user.field_of_study or 'Not specified' }}</p>
+            {% if user.profile %}
+                <p><strong>Skills:</strong> {{ user.profile.technical_skills or 'Not added' }}</p>
+            {% endif %}
+            <a href="{{ url_for('main.profile') }}" class="btn btn-small">Edit Profile</a>
+        </div>
+        
+        <div class="dashboard-card quick-actions">
+            <h3>⚡ Quick Actions</h3>
+            <a href="{{ url_for('main.assessment') }}" class="action-btn">Take Assessment</a>
+            <a href="{{ url_for('main.get_recommendations') }}" class="action-btn">Get Career Recommendations</a>
+        </div>
+        
+        <div class="dashboard-card skill-scores">
+            <h3>📊 Your Skill Scores</h3>
+            {% if user.profile %}
+                <div class="score-bar">
+                    <span>Analytical</span>
+                    <div class="progress">
+                        <div class="progress-fill" style="width: {{ user.profile.analytical_score }}%"></div>
+                    </div>
+                    <span>{{ user.profile.analytical_score }}%</span>
+                </div>
+                <div class="score-bar">
+                    <span>Technical</span>
+                    <div class="progress">
+                        <div class="progress-fill" style="width: {{ user.profile.technical_score }}%"></div>
+                    </div>
+                    <span>{{ user.profile.technical_score }}%</span>
+                </div>
+                <div class="score-bar">
+                    <span>Communication</span>
+                    <div class="progress">
+                        <div class="progress-fill" style="width: {{ user.profile.communication_score }}%"></div>
+                    </div>
+                    <span>{{ user.profile.communication_score }}%</span>
+                </div>
+            {% else %}
+                <p>Complete an assessment to see your scores</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="recent-recommendations">
+        <h3>🎯 Recent Recommendations</h3>
+        {% if recommendations %}
+            <div class="recommendation-list">
+                {% for rec in recommendations %}
+                    <div class="recommendation-item">
+                        <h4>{{ rec.career_path }}</h4>
+                        <span class="match-score">{{ rec.match_score }}% Match</span>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No recommendations yet. <a href="{{ url_for('main.get_recommendations') }}">Get your first recommendation!</a></p>
+        {% endif %}
+    </div>
+    
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-header" onclick="toggleChat()">
+            💬 Ask Career AI
+        </div>
+        <div class="chat-body" id="chatBody" style="display: none;">
+            <div class="chat-messages" id="chatMessages"></div>
+            <div class="chat-input">
+                <input type="text" id="chatInput" placeholder="Ask me about careers...">
+                <button onclick="sendMessage()">Send</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

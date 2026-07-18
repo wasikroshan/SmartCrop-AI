@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Assessment - Career Guidance AI{% endblock %}
+
+{% block content %}
+<div class="assessment-page">
+    <h1>📝 Career Assessment</h1>
+    <p>Answer the following questions to help us understand your skills and interests better.</p>
+    
+    <form method="POST" action="{{ url_for('main.assessment') }}" class="assessment-form">
+        <section class="question-section">
+            <h2>Skills Assessment</h2>
+            {% for question in skill_questions %}
+                <div class="question-card">
+                    <p class="question-text">{{ loop.index }}. {{ question.question }}</p>
+                    <div class="options">
+                        {% for option in question.options %}
+                            <label class="option-label">
+                                <input type="radio" 
+                                       name="skill_q_{{ question.id }}" 
+                                       value="{{ question.id }}:{{ loop.index0 }}"
+                                       required>
+                                {{ option }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                    <input type="hidden" name="skill_responses" value="">
+                </div>
+            {% endfor %}
+        </section>
+        
+        <section class="question-section">
+            <h2>Interest Assessment</h2>
+            {% for question in interest_questions %}
+                <div class="question-card">
+                    <p class="question-text">{{ loop.index }}. {{ question.question }}</p>
+                    <div class="options">
+                        {% for option in question.options %}
+                            <label class="option-label">
+                                <input type="radio" 
+                                       name="interest_q_{{ question.id }}" 
+                                       value="{{ question.id }}:{{ loop.index0 }}">
+                                {{ option }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+            {% endfor %}
+        </section>
+        
+        <button type="submit" class="btn btn-primary btn-large">Submit Assessment</button>
+    </form>
+</div>
+
+<script>
+// Collect all selected skill responses before form submission
+document.querySelector('.assessment-form').addEventListener('submit', function(e) {
+    const skillResponses = [];
+    document.querySelectorAll('[name^="skill_q_"]').forEach(function(radio) {
+        if (radio.checked) {
+            skillResponses.push(radio.value);
+        }
+    });
+    
+    // Add hidden inputs for skill responses
+    skillResponses.forEach(function(response) {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = 'skill_responses';
+        input.value = response;
+        e.target.appendChild(input);
+    });
+});
+</script>
+{% endblock %}
